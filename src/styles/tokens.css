@@ -1,0 +1,44 @@
+/* Design tokens: the only place where colors and custom spacing are defined. */
+@theme {
+  --color-*: initial;
+  --color-background: #f6f8f4;
+  --color-surface: #ffffff;
+  --color-border: #d5dccf;
+  --color-text: #1a2114;
+  --color-muted: #556050;
+  --color-accent: #44701a;
+  --color-on-accent: #ffffff;
+  --color-alive: #15803d;
+  --color-dead: #b91c1c;
+  --color-unknown: #6b7280;
+  --color-backdrop: rgb(0 0 0 / 0.5);
+
+  --spacing-page: 1rem;
+  --spacing-section: 1.5rem;
+  --spacing-grid: 1rem;
+  --spacing-card: 1rem;
+
+  --radius-card: 0.75rem;
+
+  --container-search: 28rem;
+  --container-dialog: 28rem;
+}
+
+:root[data-theme="dark"] {
+  --color-background: #0d1117;
+  --color-surface: #161b22;
+  --color-border: #30363d;
+  --color-text: #e6edf3;
+  --color-muted: #9da7b3;
+  --color-accent: #97ce4c;
+  --color-on-accent: #0d1117;
+  --color-alive: #4ade80;
+  --color-dead: #f87171;
+  --color-unknown: #9ca3af;
+  --color-backdrop: rgb(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --font-sans: var(--font-onest);
+  --font-heading: var(--font-unbounded);
+}
