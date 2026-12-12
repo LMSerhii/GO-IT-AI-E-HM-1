@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PRIMARY_BUTTON } from "@/components/button";
+import { Notice } from "@/components/notice";
 
 export default function ErrorPage({ retry }: { retry: () => void }) {
   const search = useSearchParams().toString();
@@ -14,12 +15,11 @@ export default function ErrorPage({ retry }: { retry: () => void }) {
   }, [search, failedSearch, retry]);
 
   return (
-    <div
+    <Notice
       role="alert"
-      className="flex flex-col items-start gap-grid rounded-card border border-border bg-surface p-card"
+      title="Could not load characters"
+      text="The Rick and Morty API is busy or not responding. Try again in a minute."
     >
-      <h2 className="font-heading text-lg font-bold">Could not load characters</h2>
-      <p className="text-muted">The Rick and Morty API is busy or not responding. Try again in a minute.</p>
       <button
         type="button"
         onClick={() => retry()}
@@ -27,6 +27,6 @@ export default function ErrorPage({ retry }: { retry: () => void }) {
       >
         Try again
       </button>
-    </div>
+    </Notice>
   );
 }

@@ -6,6 +6,8 @@
 @layer base {
   :root {
     color-scheme: light;
+    /* The dialog fixes the body, which would otherwise drop the scrollbar and shift the page. */
+    scrollbar-gutter: stable;
   }
 
   :root[data-theme="dark"] {

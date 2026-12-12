@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useEffectEvent, useRef, useState, useTransition } from "react";
+import { ICON_BUTTON } from "@/components/button";
 import { catalogHref, parseName } from "@/lib/search";
 
 const DEBOUNCE_MS = 300;
@@ -82,7 +83,7 @@ export function SearchField() {
         <button
           type="button"
           aria-label="Clear search"
-          className="absolute top-0 right-0 size-11 cursor-pointer rounded-card text-xl text-muted hover:text-text"
+          className={`absolute top-0 right-0 ${ICON_BUTTON}`}
           onClick={() => {
             pushed.current = false;
             setValue("");

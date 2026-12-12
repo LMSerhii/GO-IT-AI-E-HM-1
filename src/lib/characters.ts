@@ -9,13 +9,19 @@ export type Character = {
   name: string;
   status: "Alive" | "Dead" | "unknown";
   species: string;
+  type: string;
+  gender: string;
   image: string;
+  origin: { name: string };
   location: { name: string };
+  episodeCount: number;
 };
+
+type ApiCharacter = Omit<Character, "episodeCount"> & { episode: string[] };
 
 type ApiResponse = {
   info?: { pages?: number };
-  results?: Character[];
+  results?: ApiCharacter[];
 };
 
 async function loadCharacters(page: number, name: string) {
@@ -40,13 +46,17 @@ async function loadCharacters(page: number, name: string) {
 
   return {
     totalPages: info.pages,
-    characters: results.map(({ id, name, status, species, image, location }) => ({
+    characters: results.map(({ id, name, status, species, type, gender, image, origin, location, episode }) => ({
       id,
       name,
       status,
       species,
+      type,
+      gender,
       image,
+      origin: { name: origin.name },
       location: { name: location.name },
+      episodeCount: episode.length,
     })),
   };
 }

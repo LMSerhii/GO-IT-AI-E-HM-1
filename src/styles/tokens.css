@@ -11,6 +11,7 @@
   --color-alive: #15803d;
   --color-dead: #b91c1c;
   --color-unknown: #6b7280;
+  --color-backdrop: rgb(0 0 0 / 0.5);
 
   --spacing-page: 1rem;
   --spacing-section: 1.5rem;
@@ -20,6 +21,7 @@
   --radius-card: 0.75rem;
 
   --container-search: 28rem;
+  --container-dialog: 28rem;
 }
 
 :root[data-theme="dark"] {
@@ -33,6 +35,7 @@
   --color-alive: #4ade80;
   --color-dead: #f87171;
   --color-unknown: #9ca3af;
+  --color-backdrop: rgb(0 0 0 / 0.7);
 }
 
 @theme inline {

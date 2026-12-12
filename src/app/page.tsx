@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { PRIMARY_BUTTON } from "@/components/button";
 import { CharacterGrid, CharacterGridSkeleton } from "@/components/character-grid";
+import { Notice } from "@/components/notice";
 import { Pagination } from "@/components/pagination";
 import { getCharacters } from "@/lib/characters";
 import { parsePage } from "@/lib/parse-page";
@@ -47,27 +48,20 @@ async function Characters({ page, name }: { page: number; name: string }) {
 
 function PageNotFound({ name }: { name: string }) {
   return (
-    <Notice
-      title="Page not found"
-      text="This page of the catalog does not exist."
-      href={catalogHref(name)}
-      action="Go to the first page"
-    />
+    <Notice title="Page not found" text="This page of the catalog does not exist.">
+      <Link href={catalogHref(name)} className={PRIMARY_BUTTON}>
+        Go to the first page
+      </Link>
+    </Notice>
   );
 }
 
 function NothingFound({ name }: { name: string }) {
-  return <Notice title={`No characters found for “${name}”`} href="/" action="Clear search" />;
-}
-
-function Notice({ title, text, href, action }: { title: string; text?: string; href: string; action: string }) {
   return (
-    <div className="flex flex-col items-start gap-grid rounded-card border border-border bg-surface p-card">
-      <h2 className="font-heading text-lg font-bold wrap-anywhere">{title}</h2>
-      {text && <p className="text-muted">{text}</p>}
-      <Link href={href} className={PRIMARY_BUTTON}>
-        {action}
+    <Notice title={`No characters found for “${name}”`}>
+      <Link href="/" className={PRIMARY_BUTTON}>
+        Clear search
       </Link>
-    </div>
+    </Notice>
   );
 }
