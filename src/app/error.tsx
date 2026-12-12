@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { PRIMARY_BUTTON } from "@/components/button";
 
 export default function ErrorPage({ retry }: { retry: () => void }) {
   const search = useSearchParams().toString();
@@ -22,7 +23,7 @@ export default function ErrorPage({ retry }: { retry: () => void }) {
       <button
         type="button"
         onClick={() => retry()}
-        className="cursor-pointer rounded-card bg-accent px-4 py-2 font-medium text-on-accent"
+        className={`cursor-pointer ${PRIMARY_BUTTON}`}
       >
         Try again
       </button>

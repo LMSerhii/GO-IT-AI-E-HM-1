@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Onest, Unbounded } from "next/font/google";
 import { Suspense } from "react";
 import { SearchField } from "@/components/search-field";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { initTheme } from "@/lib/theme";
 import "./globals.css";
 
 const onest = Onest({
@@ -21,13 +23,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${onest.variable} ${unbounded.variable} antialiased`}>
+    // The inline script sets data-theme before React hydrates.
+    <html lang="en" className={`${onest.variable} ${unbounded.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `(${initTheme})()` }} />
+      </head>
       <body>
         <div className="mx-auto flex max-w-7xl flex-col gap-section p-page">
-          <header>
+          <header className="flex items-center justify-between gap-grid">
             <h1 className="font-heading text-xl font-bold text-accent sm:text-3xl">
               Rick and Morty characters
             </h1>
+            <ThemeToggle />
           </header>
           <Suspense fallback={<div aria-hidden className="h-11" />}>
             <SearchField />

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { PRIMARY_BUTTON } from "@/components/button";
 import { CharacterGrid, CharacterGridSkeleton } from "@/components/character-grid";
 import { Pagination } from "@/components/pagination";
 import { getCharacters } from "@/lib/characters";
@@ -64,7 +65,7 @@ function Notice({ title, text, href, action }: { title: string; text?: string; h
     <div className="flex flex-col items-start gap-grid rounded-card border border-border bg-surface p-card">
       <h2 className="font-heading text-lg font-bold wrap-anywhere">{title}</h2>
       {text && <p className="text-muted">{text}</p>}
-      <Link href={href} className="rounded-card bg-accent px-4 py-2 font-medium text-on-accent">
+      <Link href={href} className={PRIMARY_BUTTON}>
         {action}
       </Link>
     </div>

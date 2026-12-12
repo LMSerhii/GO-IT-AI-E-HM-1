@@ -3,22 +3,23 @@
 import Image, { type ImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+const RETRIES = 3;
+
 type Props = Omit<ImageProps, "onError" | "unoptimized" | "fill" | "src" | "width" | "height"> & {
   src: string;
   width: number;
   height: number;
-  retries?: number;
 };
 
-export function RetryImage({ retries = 3, alt, ...props }: Props) {
+export function RetryImage({ alt, ...props }: Props) {
   const [attempt, setAttempt] = useState(0);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const failed = attempt > retries;
+  const failed = attempt > RETRIES;
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
   function handleError() {
-    if (attempt >= retries) return setAttempt(attempt + 1);
+    if (attempt >= RETRIES) return setAttempt(attempt + 1);
     clearTimeout(timer.current);
     // 2s, 4s, 8s plus jitter, so rate-limited images do not all retry at once.
     const delay = 2000 * 2 ** attempt + Math.random() * 2000;
