@@ -18,6 +18,8 @@
   --spacing-card: 1rem;
 
   --radius-card: 0.75rem;
+
+  --container-search: 28rem;
 }
 
 @theme inline {

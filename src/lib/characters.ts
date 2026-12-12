@@ -18,13 +18,19 @@ type ApiResponse = {
   results?: Character[];
 };
 
-async function loadCharacters(page: number) {
+async function loadCharacters(page: number, name: string) {
   "use cache";
   cacheLife("days");
 
-  const response = await fetchWithRetry(`${API_URL}?page=${page}`);
-  // A 404 on the first page means the API itself is broken.
-  if (response.status === 404 && page > 1) return null;
+  const params = new URLSearchParams({ page: String(page) });
+  if (name) params.set("name", name);
+
+  const response = await fetchWithRetry(`${API_URL}?${params}`);
+  if (response.status === 404) {
+    if (page > 1) return null;
+    // The API answers 404 when nothing matches. Without a search it means the API is broken.
+    if (name) return { totalPages: 0, characters: [] };
+  }
   if (!response.ok) throw new Error(`Rick and Morty API responded ${response.status}`);
 
   const { info, results } = (await response.json()) as ApiResponse;

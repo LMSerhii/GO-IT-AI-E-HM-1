@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Onest, Unbounded } from "next/font/google";
+import { Suspense } from "react";
+import { SearchField } from "@/components/search-field";
 import "./globals.css";
 
 const onest = Onest({
@@ -27,6 +29,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               Rick and Morty characters
             </h1>
           </header>
+          <Suspense fallback={<div aria-hidden className="h-11" />}>
+            <SearchField />
+          </Suspense>
           <main className="flex flex-col gap-section">{children}</main>
         </div>
       </body>
